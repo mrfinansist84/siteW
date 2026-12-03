@@ -7,8 +7,11 @@ import Location from "./components/Location.jsx";
 import Nav from "./components/Nav.jsx";
 import RsvpForm from "./components/RsvpForm.jsx";
 import Wishlist from "./components/Wishlist.jsx";
+import useReveal from "./useReveal.js";
 
 export default function App() {
+  useReveal(".screen");
+
   return (
     <>
       <Backdrop />

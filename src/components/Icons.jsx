@@ -4,6 +4,7 @@ const stroke = {
   strokeWidth: 1.6,
   strokeLinecap: "round",
   strokeLinejoin: "round",
+  pathLength: 1,
 };
 
 function Frame({ children, className = "icon" }) {
@@ -101,9 +102,9 @@ export function IconGift() {
   );
 }
 
-export function IconBottle() {
+export function IconBottle(props) {
   return (
-    <svg viewBox="0 0 48 120" className="bottle" aria-hidden="true">
+    <svg viewBox="0 0 48 120" className="bottle" aria-hidden="true" {...props}>
       <path
         d="M20 6h8v16c7 6 9 14 9 26v50c0 8-4 12-13 12s-13-4-13-12V48c0-12 2-20 9-26V6z"
         {...stroke}
@@ -114,9 +115,9 @@ export function IconBottle() {
   );
 }
 
-export function IconBranch() {
+export function IconBranch(props) {
   return (
-    <svg viewBox="0 0 120 20" className="branch" aria-hidden="true">
+    <svg viewBox="0 0 120 20" className="branch" aria-hidden="true" {...props}>
       <path d="M4 12c18-2 28-8 56-8s38 6 56 8" {...stroke} />
       <path d="M36 10c-1-5 3-7 6-6M58 6c1-4 5-5 7-3M82 10c3-5 8-4 9-1" {...stroke} />
     </svg>

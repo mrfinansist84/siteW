@@ -73,15 +73,15 @@ export default function RsvpForm() {
     <section className="screen" id="rsvp" aria-labelledby="rsvp-title">
       <CardFrame>
         <form className="rsvp" onSubmit={handleSubmit} noValidate>
-          <h2 id="rsvp-title" className="script">
+          <h2 id="rsvp-title" className="script" data-reveal="ink">
             Анкета гостя
           </h2>
-          <p className="intro">
+          <p className="intro" data-reveal="rise">
             Будь ласка, заповніть форму до 1 серпня 2027 року, щоб ми могли
             краще підготуватися до зустрічі з вами!
           </p>
 
-          <label className="field">
+          <label className="field" data-reveal="rise">
             <span>1. Ваше ім’я та прізвище (або імена, якщо ви парою):</span>
             <input
               value={form.name}
@@ -91,7 +91,7 @@ export default function RsvpForm() {
             />
           </label>
 
-          <fieldset className="q-row">
+          <fieldset className="q-row" data-reveal="rise">
             <legend>2. Чи зможете ви розділити цей день із нами?</legend>
             <div className="choices">
               {attendanceOptions.map((option) => (
@@ -109,7 +109,7 @@ export default function RsvpForm() {
             </div>
           </fieldset>
 
-          <div className="field">
+          <div className="field" data-reveal="rise">
             <div className="drink-line">
               <span>3. Свій варіант:</span>
               <input
@@ -132,7 +132,7 @@ export default function RsvpForm() {
             </div>
           </div>
 
-          <label className="field">
+          <label className="field" data-reveal="rise">
             <span>4. Чи є у вас алергія або особливі побажання щодо їжі?</span>
             <textarea
               rows="3"
@@ -142,7 +142,7 @@ export default function RsvpForm() {
             />
           </label>
 
-          <fieldset className="q-row">
+          <fieldset className="q-row" data-reveal="rise">
             <legend>5. Чи потрібен вам трансфер до садиби та назад?</legend>
             <div className="choices">
               {transferOptions.map((option) => (
@@ -160,7 +160,7 @@ export default function RsvpForm() {
             </div>
           </fieldset>
 
-          <div className="cta-row cta-in">
+          <div className="cta-row cta-in" data-reveal="rise">
             <button className="btn" type="submit" disabled={status === "sending"}>
               Надіслати відповідь
             </button>

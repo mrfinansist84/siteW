@@ -9,17 +9,17 @@ export default function Wishlist() {
   return (
     <section className="screen" aria-labelledby="wish-title" id="wishlist">
       <CardFrame>
-        <h2 id="wish-title" className="script">
+        <h2 id="wish-title" className="script" data-reveal="ink">
           Вішлист Наші побажання
         </h2>
-        <p>
+        <p data-reveal="rise">
           Найбільший подарунок для нас — ваша присутність у цей особливий день!
           Проте, якщо ви хочете порадувати нас чимось особливим, ми підготували
           список речей, які стануть у пригоді для нашої нової родини.
         </p>
         <ul className="wish-grid">
           {wishes.map((group) => (
-            <li key={group.title}>
+            <li key={group.title} data-reveal="flip">
               <ScheduleIcon name={group.icon} />
               <h3>{group.title}</h3>
               {open ? (
@@ -34,7 +34,7 @@ export default function Wishlist() {
             </li>
           ))}
         </ul>
-        <div className="cta-row cta-in">
+        <div className="cta-row cta-in" data-reveal="rise">
           <button
             type="button"
             className="btn"

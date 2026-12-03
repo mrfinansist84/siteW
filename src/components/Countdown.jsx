@@ -34,12 +34,12 @@ export default function Countdown() {
   return (
     <section className="screen" id="countdown" aria-labelledby="count-title">
       <CardFrame>
-        <h2 id="count-title" className="script">
+        <h2 id="count-title" className="script" data-reveal="ink">
           До нашого дня залишилось:
         </h2>
         <div className="counts" role="timer">
           {units.map((unit, index) => (
-            <div className="count-slot" key={unit.key}>
+            <div className="count-slot" key={unit.key} data-reveal="pop">
               {index > 0 && (
                 <span className="count-dash" aria-hidden="true">
                   –
@@ -52,12 +52,12 @@ export default function Countdown() {
             </div>
           ))}
         </div>
-        <p className="await">
+        <p className="await" data-reveal="rise">
           {time.done
             ? "Цей день уже настав. Раді бачити вас!"
             : "З нетерпінням чекаємо на зустріч із вами!"}
         </p>
-        <p className="date-soft">28 серпня 2027 року</p>
+        <p className="date-soft" data-reveal="rise">28 серпня 2027 року</p>
       </CardFrame>
     </section>
   );
