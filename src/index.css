@@ -13,7 +13,7 @@
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 18px;
   line-height: 1.45;
-  background: #fff8ef;
+  background: #3e4a36;
 }
 
 * { box-sizing: border-box; }
@@ -56,7 +56,7 @@ h1, h2, h3 { font-weight: 400; }
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: #fff8ef;
+  background: #3e4a36 url("/images/bg-mobile.jpg") center / cover no-repeat;
   pointer-events: none;
 }
 
@@ -68,33 +68,96 @@ h1, h2, h3 { font-weight: 400; }
   left: 0;
   right: 0;
   z-index: 30;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 2px 16px;
-  margin: 0;
-  padding: 8px 12px 10px;
-  background: rgba(255, 248, 239, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(140, 104, 64, 0.22);
-}
-
-.nav a {
-  color: var(--gold-deep);
-  text-decoration: none;
-  font-size: 16px;
-  letter-spacing: 0.04em;
-  min-height: 44px;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
   align-items: center;
-  padding: 0 4px;
+  margin: 0;
+  padding: 6px 8px 8px;
+  background: #5c2844;
+  color: #f7f1e6;
 }
 
-.nav a:hover { color: var(--burgundy); }
+.nav-toggle {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+}
 
-.nav a[aria-current="page"] {
-  color: var(--burgundy);
-  box-shadow: inset 0 -2px 0 var(--gold);
+.nav-burger,
+.nav-burger::before,
+.nav-burger::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.nav-burger { position: relative; }
+
+.nav-burger::before,
+.nav-burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-burger::before { top: -6px; }
+.nav-burger::after { top: 6px; }
+
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+
+.nav-names {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.05;
+}
+
+.nav-date {
+  margin-top: 2px;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  display: none;
+  grid-column: 1 / -1;
+  padding: 4px 8px 8px;
+}
+
+.nav-links.open { display: flex; flex-direction: column; }
+
+.nav-links a {
+  color: #f7f1e6;
+  text-decoration: none;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-links a:hover { color: #f3e0b8; }
+
+.nav-links a[aria-current="page"] {
+  color: #f3e0b8;
+  text-decoration: underline;
+  text-decoration-color: #e4c98a;
+  text-underline-offset: 6px;
 }
 
 main {
@@ -110,13 +173,16 @@ main {
   padding: 36px 22% 20px 14%;
   text-align: center;
   background: #f7f1e6;
-  box-shadow: 0 8px 22px rgba(176, 138, 69, 0.08);
+  border-radius: 60px;
+  overflow: hidden;
+  box-shadow:
+    0 10px 24px rgba(8, 14, 8, 0.22),
+    0 28px 70px 8px rgba(8, 14, 8, 0.28);
 }
 
 .screen:nth-child(even) {
   padding-top: 42%;
   background: #f3e6d4 url("/images/card-bg.jpg") top center / 100% auto no-repeat;
-  box-shadow: 0 14px 34px rgba(109, 36, 56, 0.16);
 }
 
 .seal {
@@ -429,13 +495,29 @@ main {
 @media (min-width: 768px) {
   :root { --nav-offset: 120px; font-size: 19px; }
 
+  .backdrop { background-image: url("/images/bg-desktop.jpg"); }
+
   .nav {
-    gap: 18px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    padding: 0 12px;
   }
 
-  .nav a { font-size: 17px; letter-spacing: 0.04em; }
+  .nav-toggle,
+  .nav-brand { display: none; }
+
+  .nav-links,
+  .nav-links.open {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 16px;
+    grid-column: auto;
+    padding: 2px 0;
+  }
+
+  .nav-links a { font-size: 16px; letter-spacing: 0.03em; padding: 0 2px; }
 
   main { width: min(680px, calc(100% - 48px)); }
   .seal { width: 86px; }
@@ -478,10 +560,13 @@ main {
 @media (min-width: 1200px) {
   :root { --nav-offset: 76px; }
 
-  .nav { flex-wrap: nowrap; gap: 22px; padding-top: 16px; padding-bottom: 16px; }
-  .nav a { font-size: 18px; letter-spacing: 0.06em; }
+  .nav-links,
+  .nav-links.open { flex-wrap: nowrap; gap: 0 22px; }
+  .nav-links a { font-size: 17px; letter-spacing: 0.04em; }
 
   main { width: min(880px, calc(100% - 80px)); }
+
+  .screen { border-radius: 90px; }
   .seal { width: 96px; }
 
   .script { max-width: 14em; font-size: 54px; }
