@@ -24,7 +24,7 @@ export default function Nav() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (active?.target.id) setCurrent(`#${active.target.id}`);
       },
-      { threshold: 0.55 },
+      { rootMargin: "-12% 0px -55% 0px", threshold: 0 },
     );
     sections.forEach((section) => seen.observe(section));
 

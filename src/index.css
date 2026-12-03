@@ -18,10 +18,7 @@
 
 * { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -100,44 +97,26 @@ h1, h2, h3 { font-weight: 400; }
   box-shadow: inset 0 -2px 0 var(--gold);
 }
 
-main { margin: 0; padding: 0; }
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: min(440px, calc(100% - 28px));
+  margin: calc(var(--nav-offset) + 16px) auto 32px;
+}
 
 .screen {
-  height: 100dvh;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: calc(var(--nav-offset) + 12px) 14px 16px;
-  overflow: hidden;
-}
-
-.card {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  width: min(440px, 100%);
-  margin: 0;
-  overflow: hidden;
-  background: #f4efe6 url("/images/card-bg.jpg") top center / cover no-repeat;
-  border: none;
-  box-shadow: 0 10px 28px rgba(176, 138, 69, 0.12);
-}
-
-.card-body {
-  position: relative;
-  z-index: 3;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: auto;
-  padding: 156px 30% 8px 18%;
+  scroll-margin-top: calc(var(--nav-offset) + 8px);
+  padding: 36px 22% 20px 14%;
   text-align: center;
+  background: #f7f1e6;
+  box-shadow: 0 8px 22px rgba(176, 138, 69, 0.08);
+}
+
+.screen:nth-child(even) {
+  padding-top: 42%;
+  background: #f3e6d4 url("/images/card-bg.jpg") top center / 100% auto no-repeat;
+  box-shadow: 0 14px 34px rgba(109, 36, 56, 0.16);
 }
 
 .seal {
@@ -458,8 +437,7 @@ main { margin: 0; padding: 0; }
 
   .nav a { font-size: 17px; letter-spacing: 0.04em; }
 
-  .card { width: min(680px, calc(100% - 48px)); }
-  .card-body { padding: 150px 28% 14px 18%; }
+  main { width: min(680px, calc(100% - 48px)); }
   .seal { width: 86px; }
 
   .script { max-width: 12em; font-size: 46px; }
@@ -503,8 +481,7 @@ main { margin: 0; padding: 0; }
   .nav { flex-wrap: nowrap; gap: 22px; padding-top: 16px; padding-bottom: 16px; }
   .nav a { font-size: 18px; letter-spacing: 0.06em; }
 
-  .card { width: min(960px, calc(100% - 80px)); }
-  .card-body { padding: 150px 26% 16px 18%; }
+  main { width: min(880px, calc(100% - 80px)); }
   .seal { width: 96px; }
 
   .script { max-width: 14em; font-size: 54px; }
