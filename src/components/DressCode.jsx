@@ -1,80 +1,64 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { palette } from "../content.js";
-import CardFrame from "./CardFrame.jsx";
-import { IconBottle } from "./Icons.jsx";
+import Screen from "./Screen.jsx";
 
 export default function DressCode() {
   const row = useRef(null);
-  const [armed, setArmed] = useState(false);
-  const [shown, setShown] = useState(false);
 
   useLayoutEffect(() => {
     const el = row.current;
-    if (!el) return;
+    if (!el) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShown(true);
-      return;
+      el.classList.add("is-shown");
+      return undefined;
     }
-    setArmed(true);
+    el.classList.add("is-armed");
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
-        setShown(true);
+        el.classList.add("is-shown");
         observer.disconnect();
       },
-      { threshold: 0.6 },
+      { threshold: 0.45 },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const rowClass = `swatches${armed && !shown ? " is-armed" : ""}${shown ? " is-shown" : ""}`;
-
   return (
-    <section className="screen" id="dress" aria-labelledby="dress-title">
-      <CardFrame>
-        <h2 id="dress-title" className="script" data-reveal="ink">
-          Дрес-код & Побажання
+    <Screen id="dress" bg="dress" labelId="dress-title">
+      <div className="screen-inner">
+        <h2 id="dress-title" className="kicker" data-reveal="ink">
+          Дрес-код
         </h2>
-        <div className="dress-top">
-          <div>
-            <p className="lead" data-reveal="rise">Дрес-код: Forest Elegance</p>
-            <p data-reveal="rise">
-              Ми будемо безмежно раді, якщо ви підтримаєте кольорову гаму нашого
-              свята. Нам дуже подобаються будь-які вбрання за природні відтінки:
-              бордовий, помаранчевий, оливковий, теплий бежевий та золото.
-            </p>
-            <p className="note" data-reveal="rise">
-              (Ці кольори є лише побажанням, тому, будь ласка, приходьте у тому,
-              в чому почуваєтеся найкомфортніше.)
-            </p>
-          </div>
-          <ul className={rowClass} ref={row}>
+        <span className="rule" data-reveal="rise" />
+        <p className="elegance" data-reveal="rise">Forest Elegance</p>
+        <p className="prose" data-reveal="rise">
+          Наше весілля — це затишний літній вечір серед природи в колі найближчих.
+          Будемо раді, якщо у своїх образах ви підтримаєте кольорову палітру нашого свята.
+        </p>
+        <div className="figures">
+          <img className="figure figure-dress" src="/images/dress.png" alt="Бордова сукня" data-reveal="rise" />
+          <img className="figure figure-suit" src="/images/suit.png" alt="Оливковий костюм" data-reveal="rise" />
+        </div>
+        <div className="swatch-row">
+          <span className="rule" />
+          <ul className="swatches" ref={row}>
             {palette.map((color, index) => (
               <li key={color.name} style={{ "--i": index }}>
-                <span
-                  className="swatch"
-                  style={{ background: color.hex }}
-                  title={color.name}
-                />
+                <img src={`/images/${color.file}`} alt="" />
                 <span className="visually-hidden">{color.name}</span>
               </li>
             ))}
           </ul>
+          <span className="rule" />
         </div>
-        <div className="wish-note">
-          <div>
-            <h3 className="script script-sm" data-reveal="ink">Будемо раді, якщо...</h3>
-            <p data-reveal="rise">
-              Будь ласка, не турбуйтеся про квіти. Замість них ми будемо раді
-              отримати пляшку ігристого вина (солодке або напівсолодке) чи
-              іншого напою. На весіллі ми підпишемо її разом із вами, щоб
-              відкрити на одну з наших майбутніх річниць.
-            </p>
-          </div>
-          <IconBottle data-reveal="draw" />
-        </div>
-      </CardFrame>
-    </section>
+        <p className="note" data-reveal="rise">
+          Ці кольори — лише побажання, а не обов’язкова умова.
+          <br />
+          Найважливіше для нас — ваша присутність.
+        </p>
+      </div>
+    </Screen>
   );
 }

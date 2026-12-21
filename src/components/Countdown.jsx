@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { weddingDate } from "../content.js";
-import CardFrame from "./CardFrame.jsx";
+import Screen from "./Screen.jsx";
 
 const target = new Date(weddingDate).getTime();
 
@@ -12,16 +12,19 @@ function parts(now) {
     hours: Math.floor((total % 86400) / 3600),
     minutes: Math.floor((total % 3600) / 60),
     seconds: total % 60,
-    done: diff <= 0,
   };
 }
 
 const units = [
-  { key: "days", label: "днів" },
-  { key: "hours", label: "годин" },
-  { key: "minutes", label: "хвилин" },
-  { key: "seconds", label: "секунд" },
+  { key: "days", label: "днів", pad: false },
+  { key: "hours", label: "годин", pad: true },
+  { key: "minutes", label: "хвилин", pad: true },
+  { key: "seconds", label: "секунд", pad: true },
 ];
+
+function show(value, pad) {
+  return pad ? String(value).padStart(2, "0") : String(value);
+}
 
 export default function Countdown() {
   const [time, setTime] = useState(() => parts(Date.now()));
@@ -32,33 +35,49 @@ export default function Countdown() {
   }, []);
 
   return (
-    <section className="screen" id="countdown" aria-labelledby="count-title">
-      <CardFrame>
-        <h2 id="count-title" className="script" data-reveal="ink">
-          До нашого дня залишилось:
+    <Screen id="countdown" bg="countdown" labelId="count-title">
+      <div className="screen-inner countdown-copy">
+        <span className="glasses-ink" data-reveal="pop" />
+        <img className="age" src="/images/age-18.png" alt="18+" data-reveal="pop" />
+        <h2 id="count-title" className="visually-hidden">
+          Весілля у форматі 18+
         </h2>
-        <div className="counts" role="timer">
+        <p className="prose" data-reveal="rise">
+          Ми дуже хочемо, щоб цей вечір став для вас можливістю відпочити та насолодитися святом.
+        </p>
+        <span className="count-split" aria-hidden="true" />
+        <p className="prose" data-reveal="rise">
+          Оскільки на локації не передбачено окремої дитячої зони, наше весілля відбудеться{" "}
+          <em>у форматі 18+</em>.
+        </p>
+        <p className="prose" data-reveal="rise">Будемо вдячні за ваше розуміння.</p>
+        <div className="count-divider" aria-hidden="true">
+          <span />
+          <img className="count-heart" src="/images/heart-count.png" alt="" width="24" height="24" />
+          <span />
+        </div>
+        <p className="kicker kicker-wide" data-reveal="ink">
+          До нашого весілля
+          <br />
+          залишилось
+        </p>
+        <div className="counts" role="timer" aria-atomic="true">
           {units.map((unit, index) => (
             <div className="count-slot" key={unit.key} data-reveal="pop">
-              {index > 0 && (
-                <span className="count-dash" aria-hidden="true">
-                  –
-                </span>
-              )}
-              <div className="count">
-                <span className="count-num">{time[unit.key]}</span>
+              {index > 0 && <span className="count-colon" aria-hidden="true">:</span>}
+              <div>
+                <div className="count">
+                  <span className="count-num">
+                    {show(time[unit.key], unit.pad)}
+                  </span>
+                </div>
                 <span className="count-label">{unit.label}</span>
               </div>
             </div>
           ))}
         </div>
-        <p className="await" data-reveal="rise">
-          {time.done
-            ? "Цей день уже настав. Раді бачити вас!"
-            : "З нетерпінням чекаємо на зустріч із вами!"}
-        </p>
-        <p className="date-soft" data-reveal="rise">28 серпня 2027 року</p>
-      </CardFrame>
-    </section>
+      </div>
+      <img className="bouquet" src="/images/bouquet.png" alt="" data-reveal="rise" />
+    </Screen>
   );
 }

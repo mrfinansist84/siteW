@@ -1,21 +1,33 @@
-import CardFrame from "./CardFrame.jsx";
+import { IconClock } from "./Icons.jsx";
+import Screen from "./Screen.jsx";
 
 export default function Invite() {
   return (
-    <section className="screen" id="about" aria-labelledby="about-title">
-      <CardFrame>
-        <h1 id="about-title" className="script" data-reveal="ink">
-          Запрошення на весілля
+    <Screen id="about" bg="cover" labelId="about-title">
+      <div className="screen-inner cover-copy">
+        <p className="kicker" data-reveal="ink">
+          Запрошення
+          <br />
+          на весілля
+        </p>
+        <span className="rule" data-reveal="rise" />
+        <h1 id="about-title" className="cover-names">
+          <span className="serif" data-reveal="zoom">Iгор</span>
+          <span className="ta" data-reveal="pop">та</span>
+          <span className="script" data-reveal="zoom">Ксенія</span>
         </h1>
-        <p className="names" data-reveal="zoom">Ігор & Ксенія</p>
-        <p className="date-line" data-reveal="rise">28.08.2027 • 14:00</p>
-        <p className="place" data-reveal="rise">Садиба біля річки</p>
-      </CardFrame>
-      <p className="cta-row" data-reveal="rise">
-        <a className="btn" href="#rsvp">
-          Підтвердити присутність
-        </a>
-      </p>
-    </section>
+        <div className="cover-when">
+          <span className="rule" data-reveal="rise" />
+          <p className="date-spaced" data-reveal="rise">28.08.2027</p>
+          <p className="time-row" data-reveal="rise">
+            <span className="rule" />
+            <IconClock />
+            <span className="sep" aria-hidden="true">|</span>
+            <span>14:00</span>
+            <span className="rule" />
+          </p>
+        </div>
+      </div>
+    </Screen>
   );
 }

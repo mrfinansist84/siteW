@@ -1,35 +1,37 @@
-import { mapUrl, schedule } from "../content.js";
-import CardFrame from "./CardFrame.jsx";
-import { ScheduleIcon } from "./Icons.jsx";
+import { mapUrl, placeName, placeNote } from "../content.js";
+import { IconMap } from "./Icons.jsx";
+import Screen from "./Screen.jsx";
 
 export default function Location() {
   return (
-    <section className="screen" id="location" aria-labelledby="location-title">
-      <CardFrame>
-        <h2 id="location-title" className="script" data-reveal="ink">
-          Локація & Таймінг
+    <Screen id="location" bg="location" labelId="location-title">
+      <div className="screen-inner location-head">
+        <h2 id="location-title" className="kicker" data-reveal="ink">
+          Локація
         </h2>
-        <div className="location-grid">
-          <div className="location-place">
-            <p className="place-name" data-reveal="rise">Садиба біля річки</p>
-            <p className="address" data-reveal="rise">
-              (Київська область, с. Веселе, вул. Лісна, 12)
-            </p>
-            <a className="btn" href={mapUrl} target="_blank" rel="noreferrer" data-reveal="rise">
-              Прокласти маршрут
-            </a>
-          </div>
-          <ol id="timing" className="timeline">
-            {schedule.map((item) => (
-              <li key={item.time} data-reveal="left">
-                <ScheduleIcon name={item.icon} />
-                <span className="when">{item.time}</span>
-                <span>{item.text}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </CardFrame>
-    </section>
+        <span className="rule" data-reveal="rise" />
+      </div>
+      <img
+        className="venue"
+        src="/images/venue.jpg"
+        alt="Святковий стіл садиби Любимівка біля води"
+        data-reveal="photo"
+      />
+      <div className="screen-inner">
+        <p className="script-title with-rules" data-reveal="ink">
+          <span className="rule" />
+          {placeName}
+          <span className="rule" />
+        </p>
+        <p className="place-note" data-reveal="rise">{placeNote}</p>
+        <p className="cta-row" data-reveal="rise">
+          <a className="btn btn-ghost" href={mapUrl} target="_blank" rel="noreferrer">
+            <IconMap />
+            Переглянути на карті
+            <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </Screen>
   );
 }

@@ -1,11 +1,15 @@
 import { useState } from "react";
 import {
   attendanceOptions,
+  coordinatorHandle,
   drinkOptions,
+  phoneDisplay,
+  phoneHref,
   transferOptions,
 } from "../content.js";
 import { sendToGoogleSheets } from "../googleSheets.js";
-import CardFrame from "./CardFrame.jsx";
+import { AssetIcon, Seal } from "./Icons.jsx";
+import Screen from "./Screen.jsx";
 
 const empty = {
   name: "",
@@ -70,106 +74,140 @@ export default function RsvpForm() {
   }
 
   return (
-    <section className="screen" id="rsvp" aria-labelledby="rsvp-title">
-      <CardFrame>
+    <Screen id="rsvp" bg="rsvp" labelId="rsvp-title">
+      <div className="screen-inner">
+        <p className="nav-echo" data-reveal="rise">Ігор & Ксенія</p>
+        <p className="date-line with-rules" data-reveal="rise">
+          <span className="rule" />
+          28 серпня 2027
+          <span className="rule" />
+        </p>
+        <h2 id="rsvp-title" className="script-title script-burgundy" data-reveal="ink">
+          Анкета гостя
+        </h2>
+        <p className="prose intro" data-reveal="rise">
+          Будь ласка, заповніть форму до 1 серпня 2027 року,
+        </p>
+        <p className="prose intro" data-reveal="rise">
+          щоб ми могли краще підготуватися до зустрічі з вами!
+        </p>
+        <p className="leaf-row" data-reveal="rise">
+          <span className="rule" />
+          <img src="/images/leaf-rsvp.png" alt="" />
+          <span className="rule" />
+        </p>
         <form className="rsvp" onSubmit={handleSubmit} noValidate>
-          <h2 id="rsvp-title" className="script" data-reveal="ink">
-            Анкета гостя
-          </h2>
-          <p className="intro" data-reveal="rise">
-            Будь ласка, заповніть форму до 1 серпня 2027 року, щоб ми могли
-            краще підготуватися до зустрічі з вами!
-          </p>
-
-          <label className="field" data-reveal="rise">
-            <span>1. Ваше ім’я та прізвище (або імена, якщо ви парою):</span>
-            <input
-              value={form.name}
-              onChange={(event) => setField("name", event.target.value)}
-              placeholder="Введіть ваше ім’я..."
-              autoComplete="name"
-            />
+          <label className="q q-name" data-reveal="rise">
+            <AssetIcon file="07-rsvp-guest" />
+            <span className="q-body">
+              <span>Ваше ім’я та прізвище (або імена, якщо ви парою):</span>
+              <input
+                value={form.name}
+                onChange={(event) => setField("name", event.target.value)}
+                placeholder="Введіть ваше ім’я..."
+                autoComplete="name"
+              />
+            </span>
           </label>
 
-          <fieldset className="q-row" data-reveal="rise">
-            <legend>2. Чи зможете ви розділити цей день із нами?</legend>
-            <div className="choices">
-              {attendanceOptions.map((option) => (
-                <label className="choice" key={option}>
-                  <input
-                    type="radio"
-                    name="attendance"
-                    value={option}
-                    checked={form.attendance === option}
-                    onChange={() => setField("attendance", option)}
-                  />
-                  {option}
-                </label>
-              ))}
-            </div>
+          <fieldset className="q q-attend" data-reveal="rise">
+            <legend className="visually-hidden">Чи зможете ви розділити цей день із нами?</legend>
+            <AssetIcon file="08-rsvp-calendar" />
+            <span className="q-body">
+              <span>Чи зможете ви розділити цей день із нами?</span>
+              <div className="choices">
+                {attendanceOptions.map((option) => (
+                  <label className="choice" key={option}>
+                    <input
+                      type="radio"
+                      name="attendance"
+                      value={option}
+                      checked={form.attendance === option}
+                      onChange={() => setField("attendance", option)}
+                    />
+                    {option}
+                  </label>
+                ))}
+              </div>
+            </span>
           </fieldset>
 
-          <div className="field" data-reveal="rise">
-            <div className="drink-line">
-              <span>3. Свій варіант:</span>
+          <div className="q q-drinks" data-reveal="rise">
+            <AssetIcon file="09-rsvp-drinks" />
+            <div className="q-body">
+              <span>Ваші побажання щодо напоїв:</span>
+              <div className="choices drinks">
+                {drinkOptions.map((option) => (
+                  <label className="choice" key={option}>
+                    <input
+                      type="checkbox"
+                      checked={form.drinks.includes(option)}
+                      onChange={() => toggleDrink(option)}
+                    />
+                    {option}
+                  </label>
+                ))}
+              </div>
               <input
                 value={form.drinkNote}
                 onChange={(event) => setField("drinkNote", event.target.value)}
-                placeholder="Ваш варіант напою..."
+                placeholder="Ваша відповідь..."
+                aria-label="Свій варіант напою"
               />
-            </div>
-            <div className="choices drinks">
-              {drinkOptions.map((option) => (
-                <label className="choice" key={option}>
-                  <input
-                    type="checkbox"
-                    checked={form.drinks.includes(option)}
-                    onChange={() => toggleDrink(option)}
-                  />
-                  {option}
-                </label>
-              ))}
             </div>
           </div>
 
-          <label className="field" data-reveal="rise">
-            <span>4. Чи є у вас алергія або особливі побажання щодо їжі?</span>
-            <textarea
-              rows="3"
-              value={form.food}
-              onChange={(event) => setField("food", event.target.value)}
-              placeholder="Ваша відповідь..."
-            />
+          <label className="q q-food" data-reveal="rise">
+            <AssetIcon file="10-rsvp-food" />
+            <span className="q-body">
+              <span>Чи є у вас алергія або особливі побажання щодо їжі?</span>
+              <input
+                value={form.food}
+                onChange={(event) => setField("food", event.target.value)}
+                placeholder="Ваша відповідь..."
+              />
+            </span>
           </label>
 
-          <fieldset className="q-row" data-reveal="rise">
-            <legend>5. Чи потрібен вам трансфер до садиби та назад?</legend>
-            <div className="choices">
-              {transferOptions.map((option) => (
-                <label className="choice" key={option}>
-                  <input
-                    type="radio"
-                    name="transfer"
-                    value={option}
-                    checked={form.transfer === option}
-                    onChange={() => setField("transfer", option)}
-                  />
-                  {option}
-                </label>
-              ))}
-            </div>
+          <fieldset className="q q-transfer" data-reveal="rise">
+            <legend className="visually-hidden">Чи потрібен вам трансфер до садиби та назад?</legend>
+            <AssetIcon file="11-rsvp-car" />
+            <span className="q-body">
+              <span>Чи потрібен вам трансфер до садиби та назад?</span>
+              <div className="choices">
+                {transferOptions.map((option) => (
+                  <label className="choice" key={option}>
+                    <input
+                      type="radio"
+                      name="transfer"
+                      value={option}
+                      checked={form.transfer === option}
+                      onChange={() => setField("transfer", option)}
+                    />
+                    {option}
+                  </label>
+                ))}
+              </div>
+            </span>
           </fieldset>
 
-          <div className="cta-row cta-in" data-reveal="rise">
-            <button className="btn" type="submit" disabled={status === "sending"}>
+          <div className="cta-row" data-reveal="rise">
+            <button className="btn btn-fill" type="submit" disabled={status === "sending"}>
               Надіслати відповідь
+              <span aria-hidden="true">→</span>
             </button>
           </div>
           <p className="form-status" role="status">
             {messages[status] || ""}
           </p>
         </form>
-      </CardFrame>
-    </section>
+        <Seal />
+        <p className="contacts" data-reveal="rise">
+          З питань у день весілля — Марина:{" "}
+          <a href={phoneHref}>{phoneDisplay}</a>
+          <span> {coordinatorHandle}</span>
+        </p>
+      </div>
+    </Screen>
   );
 }

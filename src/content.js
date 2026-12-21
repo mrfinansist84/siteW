@@ -7,78 +7,73 @@ export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeU
 export const phoneDisplay = "+380 (97) 123-45-67";
 export const phoneHref = "tel:+380971234567";
 export const coordinatorHandle = "@maryna_coordination";
+export const placeName = "Садиба Любимівка";
+export const placeNote = "Дніпропетровська обл., мальовничий берег річки";
 
 export const nav = [
-  { href: "#about", label: "Про нас" },
-  { href: "#location", label: "Локація & Таймінг" },
-  { href: "#dress", label: "Dress Code" },
-  { href: "#wishlist", label: "Вішлист" },
-  { href: "#countdown", label: "Відлік" },
-  { href: "#rsvp", label: "Анкета" },
-  { href: "#closing", label: "Контакти" },
+  { href: "#about", label: "Запрошення", wide: "Головна" },
+  { href: "#location", label: "Локація", wide: "Локація" },
+  { href: "#timing", label: "Таймінг", wide: "Таймінг" },
+  { href: "#dress", label: "Дрес-код", wide: "Дрес-код" },
+  { href: "#wishlist", label: "Вішлист", wide: "Вішлист" },
+  { href: "#countdown", label: "Зворотний відлік", wide: "Зворотний відлік" },
+  { href: "#rsvp", label: "Анкета", wide: "Анкета" },
 ];
+
+export const lightSections = new Set(["#about", "#wishlist"]);
 
 export const schedule = [
   {
     time: "14:00",
-    icon: "glasses",
+    icon: "01-timeline-toast",
     text: "Збір гостей, ігристе та легкі закуски біля річки",
   },
-  { time: "15:00", icon: "rings", text: "Церемонія біля води" },
+  { time: "15:00", icon: "02-timeline-rings", text: "Церемонія біля води" },
   {
     time: "15:30",
-    icon: "camera",
+    icon: "03-timeline-camera",
     text: "Спільна фотосесія: зафіксуємо цей день разом",
   },
-  { time: "16:30", icon: "plate", text: "Святкова вечеря під соснами" },
+  { time: "16:30", icon: "04-timeline-dinner", text: "Святкова вечеря під соснами" },
   {
     time: "21:00",
-    icon: "cake",
+    icon: "05-timeline-cake",
     text: "Солодкий момент: розрізання весільного торта",
   },
-  { time: "22:30", icon: "spark", text: "Завершення нашого особливого свята" },
+  { time: "22:30", icon: "06-timeline-sparkle", text: "Завершення нашого особливого свята" },
 ];
 
 export const palette = [
-  { name: "Бордовий", hex: "#6d2438" },
-  { name: "Помаранчевий", hex: "#d4784a" },
-  { name: "Оливковий", hex: "#6f7544" },
-  { name: "Теплий бежевий", hex: "#f3e6cf" },
-  { name: "Золото", hex: "#c6a15a" },
+  { name: "Бордовий", file: "swatch-0.png" },
+  { name: "Помаранчевий", file: "swatch-1.png" },
+  { name: "Оливковий", file: "swatch-2.png" },
+  { name: "Теплий бежевий", file: "swatch-3.png" },
+  { name: "Золото", file: "swatch-4.png" },
 ];
 
 export const wishes = [
   {
-    icon: "home",
     title: "Подарунки для затишку",
-    line: "Книга, декор для дому, теплий текстиль, кімнатні рослини",
     items: ["Книга", "Декор для дому", "Теплий текстиль", "Кімнатні рослини"],
   },
   {
-    icon: "photo",
-    title: "Враження на пам'ять",
-    line: "Подорожі, сертифікати на майстер-класи, спільний відпочинок",
+    title: "Враження на пам’ять",
     items: ["Подорожі", "Сертифікати на майстер-класи", "Спільний відпочинок"],
   },
   {
-    icon: "gift",
     title: "Особливі дрібнички",
-    line: "Платівки для програвача, настільні ігри, улюблена література",
     items: ["Платівки для програвача", "Настільні ігри", "Улюблена література"],
   },
 ];
 
 export const drinkOptions = [
   "Ігристе",
-  "Червоне вино",
   "Біле вино",
-  "Міцні напої",
   "Безалкогольні",
+  "Червоне вино",
+  "Міцні напої",
 ];
 
 export const attendanceOptions = ["З радістю прийду", "На жаль, не можу"];
 
-export const transferOptions = [
-  "Так, потрібен трансфер",
-  "Ні, доїду самостійно",
-];
+export const transferOptions = ["Так, потрібен трансфер", "Ні, доїду самостійно"];

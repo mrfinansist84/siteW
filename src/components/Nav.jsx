@@ -1,9 +1,19 @@
 import { useEffect, useState } from "react";
-import { nav } from "../content.js";
+import { lightSections, nav } from "../content.js";
 
 export default function Nav() {
   const [current, setCurrent] = useState("#about");
   const [open, setOpen] = useState(false);
+  const light = lightSections.has(current);
+  const theme = {
+    "#about": "cover",
+    "#location": "location",
+    "#timing": "timing",
+    "#dress": "cream",
+    "#wishlist": "wine",
+    "#countdown": "countdown",
+    "#rsvp": "rsvp",
+  }[current] || "cream";
 
   useEffect(() => {
     const bar = document.querySelector(".nav");
@@ -18,25 +28,32 @@ export default function Nav() {
     resize.observe(bar);
 
     const sections = [...document.querySelectorAll(".screen")];
-    const seen = new IntersectionObserver(
-      (entries) => {
-        const active = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (active?.target.id) setCurrent(`#${active.target.id}`);
-      },
-      { rootMargin: "-12% 0px -55% 0px", threshold: 0 },
-    );
+    const pick = () => {
+      const line = Math.min(window.innerHeight * 0.38, bar.offsetHeight + 48);
+      let active = sections[0];
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= line && rect.bottom > line) active = section;
+      }
+      if (active?.id) setCurrent(`#${active.id}`);
+    };
+
+    pick();
+    const seen = new IntersectionObserver(pick, { threshold: [0, 0.2, 0.45, 0.7, 1] });
     sections.forEach((section) => seen.observe(section));
+    window.addEventListener("scroll", pick, { passive: true });
+    window.addEventListener("hashchange", pick);
 
     return () => {
       resize.disconnect();
       seen.disconnect();
+      window.removeEventListener("scroll", pick);
+      window.removeEventListener("hashchange", pick);
     };
   }, []);
 
   return (
-    <header className="nav">
+    <header className={light ? `nav nav-light nav-${theme}` : `nav nav-${theme}`}>
       <button
         className="nav-toggle"
         type="button"
@@ -45,11 +62,10 @@ export default function Nav() {
         onClick={() => setOpen((value) => !value)}
       >
         <span className="nav-burger" aria-hidden="true" />
-        <span className="visually-hidden">
-          {open ? "Закрити меню" : "Відкрити меню"}
-        </span>
+        <span className="visually-hidden">{open ? "Закрити меню" : "Відкрити меню"}</span>
       </button>
       <a className="nav-brand" href="#about" onClick={() => setOpen(false)}>
+        <span className="nav-mark">I&K</span>
         <span className="nav-names">Ігор & Ксенія</span>
         <span className="nav-date">28 серпня 2027</span>
       </a>
@@ -65,7 +81,8 @@ export default function Nav() {
             aria-current={item.href === current ? "page" : undefined}
             onClick={() => setOpen(false)}
           >
-            {item.label}
+            <span className="nav-label">{item.label}</span>
+            {item.wide && <span className="nav-label-wide">{item.wide}</span>}
           </a>
         ))}
       </nav>
