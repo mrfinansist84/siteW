@@ -1076,14 +1076,6 @@ h1, h2, h3 { font-weight: 500; }
 .reveal-ready .screen-cover [data-reveal].is-in { transition-delay: var(--cd, 0s); }
 .reveal-ready .cover-names [data-reveal] { display: inline-block; transition-duration: 1.6s; }
 
-.reveal-ready .screen-cover .screen-bg img,
-.reveal-ready .screen-cover .screen-warp { animation: cover-in 3.2s cubic-bezier(0.16, 0.84, 0.24, 1) both; }
-
-@keyframes cover-in {
-  from { scale: 1.14; filter: brightness(0.45) blur(3px); }
-  to { scale: 1; filter: none; }
-}
-
 .reveal-ready [data-reveal].is-in.is-in {
   opacity: 1;
   transform: none;
@@ -1112,6 +1104,10 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 767px) {
   .bouquet { display: none; }
 
+  .screen { min-height: max(100svh, 177.78vw); }
+  .screen + .screen { margin-top: -1px; }
+  .screen.is-warped .screen-bg { visibility: hidden; }
+
   .screen-warp {
     display: block;
     position: absolute;
@@ -1127,7 +1123,7 @@ h1, h2, h3 { font-weight: 500; }
   .screen-location {
     justify-content: center;
     gap: 18px;
-    padding-top: calc(var(--nav-offset) + 140px);
+    padding-top: calc(var(--nav-offset) + 180px);
     padding-bottom: 24px;
   }
   .screen-location .venue {
@@ -1210,6 +1206,7 @@ h1, h2, h3 { font-weight: 500; }
   .screen-dress .kicker { line-height: 1.1; }
   .screen-dress .screen-inner > .rule { margin: 6px auto 2px; }
   .screen-dress .elegance { margin: 0 0 0.3em; line-height: 1; }
+  .screen-dress .swatch-row { margin-top: 20px; }
 
   .screen-countdown {
     justify-content: flex-start;
@@ -1402,7 +1399,7 @@ h1, h2, h3 { font-weight: 500; }
   .screen-wishlist .icon-heart path { stroke-width: 1.3; }
   .screen-wishlist .heart-rule span {
     height: 2px;
-    opacity: 1;
+  opacity: 1;
     background: linear-gradient(
       to right,
       transparent 0%,
@@ -2002,7 +1999,4 @@ h1, h2, h3 { font-weight: 500; }
   .venue,
   .cover-names,
   .swatch-row { translate: none; }
-
-  .reveal-ready .screen-cover .screen-bg img,
-  .reveal-ready .screen-cover .screen-warp { animation: none; }
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { edgeRow, matchEdge } from "../seams.js";
 
 const files = {
   cover: "01-cover",
@@ -9,6 +10,41 @@ const files = {
   countdown: "06-countdown",
   rsvp: "07-rsvp",
 };
+
+const order = Object.keys(files);
+const mobileSrc = (bg) => `/backgrounds/mobile/${files[bg]}.${bg === "countdown" ? "png" : "jpg"}`;
+
+const pixels = {};
+const loadPixels = (bg) =>
+  (pixels[bg] ??= (async () => {
+    const img = new Image();
+    img.src = mobileSrc(bg);
+    await img.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    return { canvas, ctx, image, top: edgeRow(image, true), bottom: edgeRow(image, false) };
+  })());
+
+async function loadSeamless(bg) {
+  const i = order.indexOf(bg);
+  const near = (name) => (name ? loadPixels(name).catch(() => null) : null);
+  const [own, prev, next] = await Promise.all([
+    loadPixels(bg),
+    near(order[i - 1]),
+    near(order[i + 1]),
+  ]);
+  if (!own.done) {
+    if (prev) matchEdge(own.image, prev.bottom, true);
+    if (next) matchEdge(own.image, next.top, false);
+    own.ctx.putImageData(own.image, 0, 0);
+    own.done = true;
+  }
+  return own.canvas;
+}
 
 // Source rows of plain silk that may be lengthened when a section is taller than the screen.
 const plain = {
@@ -38,10 +74,10 @@ function drawWarped(canvas, img, [a, b]) {
   const h = Math.round(canvas.clientHeight * dpr);
   if (!w || !h) return;
 
-  const sw = img.naturalWidth;
-  const sh = img.naturalHeight;
+  const sw = img.width;
+  const sh = img.height;
   const k = w / sw;
-  const extra = Math.max(0, h - sh * k);
+  const extra = Math.max(-0.3 * k * (b - a), h - sh * k);
   const y = (s) => k * s + extra * share((s - a) / (b - a));
   const inv = (t) => {
     let lo = 0;
@@ -66,50 +102,52 @@ function drawWarped(canvas, img, [a, b]) {
   }
 }
 
-function useWarp(ref, src, range) {
+function useWarp(ref, bg) {
   useEffect(() => {
     const canvas = ref.current;
     const mq = window.matchMedia("(max-width: 767px)");
-    const img = new Image();
+    let alive = true;
     let frame = 0;
     let size = "";
 
+    const paint = async () => {
+      if (!mq.matches) return;
+      const img = await loadSeamless(bg).catch(() => null);
+      const next = `${canvas.clientWidth}x${canvas.clientHeight}`;
+      if (!alive || !img || !mq.matches || next === size) return;
+      size = next;
+      drawWarped(canvas, img, plain[bg]);
+      canvas.parentElement.classList.add("is-warped");
+    };
     const schedule = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const next = `${canvas.clientWidth}x${canvas.clientHeight}`;
-        if (!mq.matches || !img.naturalWidth || next === size) return;
-        size = next;
-        drawWarped(canvas, img, range);
-      });
+      frame = requestAnimationFrame(paint);
     };
 
-    img.onload = schedule;
-    img.src = src;
     const ro = new ResizeObserver(schedule);
     ro.observe(canvas);
     mq.addEventListener("change", schedule);
 
     return () => {
+      alive = false;
       cancelAnimationFrame(frame);
       ro.disconnect();
       mq.removeEventListener("change", schedule);
     };
-  }, [ref, src, range]);
+  }, [ref, bg]);
 }
 
 export default function Screen({ id, bg, labelId, children }) {
   const file = files[bg];
-  const mobile = `/backgrounds/mobile/${file}.${bg === "countdown" ? "png" : "jpg"}`;
   const canvas = useRef(null);
-  useWarp(canvas, mobile, plain[bg]);
+  useWarp(canvas, bg);
 
   return (
     <section id={id} className={`screen screen-${bg}`} aria-labelledby={labelId}>
       <picture className="screen-bg" aria-hidden="true">
         <source media="(min-width: 1100px)" srcSet={`/backgrounds/desktop/${file}.jpg`} />
         <source media="(min-width: 768px)" srcSet={`/backgrounds/tablet/${file}.png`} />
-        <img src={mobile} alt="" />
+        <img src={mobileSrc(bg)} alt="" />
       </picture>
       <canvas ref={canvas} className="screen-warp" aria-hidden="true" />
       {children}
