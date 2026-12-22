@@ -16,6 +16,7 @@ export default function Invite() {
           <span className="ta" data-reveal="pop">та</span>
           <span className="script" data-reveal="zoom">Ксенія</span>
         </h1>
+        
         <div className="cover-when">
           <span className="rule" data-reveal="rise" />
           <p className="date-spaced" data-reveal="rise">28.08.2027</p>

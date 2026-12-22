@@ -1123,7 +1123,7 @@ h1, h2, h3 { font-weight: 500; }
   .screen-location {
     justify-content: center;
     gap: 18px;
-    padding-top: calc(var(--nav-offset) + 180px);
+    padding-top: calc(var(--nav-offset) + 220px);
     padding-bottom: 24px;
   }
   .screen-location .venue {
@@ -1262,6 +1262,8 @@ h1, h2, h3 { font-weight: 500; }
   }
   .screen-rsvp .nav-echo,
   .screen-rsvp .date-line { display: none; }
+
+  .q-drinks .choices { display: none; }
 
   .screen-rsvp .contacts { color: #f4ead8; }
 
