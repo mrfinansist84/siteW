@@ -12,6 +12,7 @@ export default function Location() {
         <span className="rule" data-reveal="rise" />
       </div>
       <img
+        loading="lazy"
         className="venue"
         src="/images/venue.jpg"
         alt="Святковий стіл садиби Любимівка біля води"

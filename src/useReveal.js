@@ -46,45 +46,23 @@ export default function useReveal() {
       if (link) replay(link.getAttribute("href"));
     };
 
-    const screens = [...document.querySelectorAll(".screen")];
-    let frame = 0;
-    const drift = () => {
-      frame = 0;
-      const vh = window.innerHeight;
-      screens.forEach((screen) => {
-        const r = screen.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > 2 * vh) return;
-        const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
-        screen.style.setProperty("--sp", Math.max(-1, Math.min(1, p)).toFixed(4));
-      });
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(drift);
-    };
-
     let alive = true;
     const start = () => {
       if (!alive) return;
       document.documentElement.classList.add("reveal-ready");
-      drift();
       requestAnimationFrame(() => {
         if (alive) items.forEach((item) => seen.observe(item));
       });
     };
 
     document.addEventListener("click", onClick, true);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
     if (document.fonts?.ready) document.fonts.ready.then(start);
     else start();
 
     return () => {
       alive = false;
-      cancelAnimationFrame(frame);
       seen.disconnect();
       document.removeEventListener("click", onClick, true);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
     };
   }, []);
 }

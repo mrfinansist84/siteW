@@ -38,7 +38,7 @@ export default function Countdown() {
     <Screen id="countdown" bg="countdown" labelId="count-title">
       <div className="screen-inner countdown-copy">
         <span className="glasses-ink" data-reveal="pop" />
-        <img className="age" src="/images/age-18.png" alt="18+" data-reveal="pop" />
+        <img loading="lazy" className="age" src="/images/age-18.png" alt="18+" data-reveal="pop" />
         <h2 id="count-title" className="visually-hidden">
           Весілля у форматі 18+
         </h2>
@@ -53,7 +53,7 @@ export default function Countdown() {
         <p className="prose" data-reveal="rise">Будемо вдячні за ваше розуміння.</p>
         <div className="count-divider" aria-hidden="true">
           <span />
-          <img className="count-heart" src="/images/heart-count.png" alt="" width="24" height="24" />
+          <img loading="lazy" className="count-heart" src="/images/heart-count.png" alt="" width="24" height="24" />
           <span />
         </div>
         <p className="kicker kicker-wide" data-reveal="ink">
@@ -77,7 +77,7 @@ export default function Countdown() {
           ))}
         </div>
       </div>
-      <img className="bouquet" src="/images/bouquet.png" alt="" data-reveal="rise" />
+      <img loading="lazy" className="bouquet" src="/images/bouquet.png" alt="" data-reveal="rise" />
     </Screen>
   );
 }

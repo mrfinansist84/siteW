@@ -1,8 +1,7 @@
 import { useState } from "react";
 import {
   attendanceOptions,
-  coordinatorHandle,
-  drinkOptions,
+  contactName,
   phoneDisplay,
   phoneHref,
   transferOptions,
@@ -12,11 +11,10 @@ import { AssetIcon, Seal } from "./Icons.jsx";
 import Screen from "./Screen.jsx";
 
 const empty = {
-  name: "",
-  attendance: "",
-  drinks: [],
-  drinkNote: "",
-  food: "",
+  name_surname: "",
+  presence: "",
+  beverage: "",
+  alergic: "",
   transfer: "",
 };
 
@@ -35,34 +33,15 @@ export default function RsvpForm() {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
-  function toggleDrink(drink) {
-    setForm((current) => {
-      const has = current.drinks.includes(drink);
-      return {
-        ...current,
-        drinks: has
-          ? current.drinks.filter((item) => item !== drink)
-          : [...current.drinks, drink],
-      };
-    });
-  }
-
   async function handleSubmit(event) {
     event.preventDefault();
-    if (!form.name.trim() || !form.attendance) {
+    if (!form.name_surname.trim() || !form.presence) {
       setStatus("invalid");
       return;
     }
 
     setStatus("sending");
-    const result = await sendToGoogleSheets({
-      name: form.name.trim(),
-      attendance: form.attendance,
-      drinks: form.drinks.join(", "),
-      drinkNote: form.drinkNote.trim(),
-      food: form.food.trim(),
-      transfer: form.transfer,
-    });
+    const result = await sendToGoogleSheets(event.currentTarget);
 
     if (result === "missing") {
       setStatus("");
@@ -83,27 +62,36 @@ export default function RsvpForm() {
           <span className="rule" />
         </p>
         <h2 id="rsvp-title" className="script-title script-burgundy" data-reveal="ink">
-          Анкета гостя
+          <span className="title-initial">Анкета гостя</span>
         </h2>
         <p className="prose intro" data-reveal="rise">
-          Будь ласка, заповніть форму до 1 серпня 2027 року,
+          Заповніть форму до 1 серпня 2027 року,
         </p>
         <p className="prose intro" data-reveal="rise">
-          щоб ми могли краще підготуватися до зустрічі з вами!
+          щоб ми підготувалися до зустрічі!
         </p>
         <p className="leaf-row" data-reveal="rise">
           <span className="rule" />
-          <img src="/images/leaf-rsvp.png" alt="" />
+          <img loading="lazy" src="/images/leaf-rsvp.png" alt="" />
           <span className="rule" />
         </p>
-        <form className="rsvp" onSubmit={handleSubmit} noValidate>
+        <form className="rsvp" id="bookingForm" onSubmit={handleSubmit} noValidate>
+          <input
+            className="hp-field"
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <label className="q q-name" data-reveal="rise">
             <AssetIcon file="07-rsvp-guest" />
             <span className="q-body">
               <span>Ваше ім’я та прізвище (або імена, якщо ви парою):</span>
               <input
-                value={form.name}
-                onChange={(event) => setField("name", event.target.value)}
+                name="name_surname"
+                value={form.name_surname}
+                onChange={(event) => setField("name_surname", event.target.value)}
                 placeholder="Введіть ваше ім’я..."
                 autoComplete="name"
               />
@@ -120,10 +108,10 @@ export default function RsvpForm() {
                   <label className="choice" key={option}>
                     <input
                       type="radio"
-                      name="attendance"
+                      name="presence"
                       value={option}
-                      checked={form.attendance === option}
-                      onChange={() => setField("attendance", option)}
+                      checked={form.presence === option}
+                      onChange={() => setField("presence", option)}
                     />
                     {option}
                   </label>
@@ -132,38 +120,27 @@ export default function RsvpForm() {
             </span>
           </fieldset>
 
-          <div className="q q-drinks" data-reveal="rise">
+          <label className="q q-drinks" data-reveal="rise">
             <AssetIcon file="09-rsvp-drinks" />
-            <div className="q-body">
+            <span className="q-body">
               <span>Ваші побажання щодо напоїв:</span>
-              <div className="choices drinks">
-                {drinkOptions.map((option) => (
-                  <label className="choice" key={option}>
-                    <input
-                      type="checkbox"
-                      checked={form.drinks.includes(option)}
-                      onChange={() => toggleDrink(option)}
-                    />
-                    {option}
-                  </label>
-                ))}
-              </div>
               <input
-                value={form.drinkNote}
-                onChange={(event) => setField("drinkNote", event.target.value)}
+                name="beverage"
+                value={form.beverage}
+                onChange={(event) => setField("beverage", event.target.value)}
                 placeholder="Ваша відповідь..."
-                aria-label="Свій варіант напою"
               />
-            </div>
-          </div>
+            </span>
+          </label>
 
           <label className="q q-food" data-reveal="rise">
             <AssetIcon file="10-rsvp-food" />
             <span className="q-body">
               <span>Чи є у вас алергія або особливі побажання щодо їжі?</span>
               <input
-                value={form.food}
-                onChange={(event) => setField("food", event.target.value)}
+                name="alergic"
+                value={form.alergic}
+                onChange={(event) => setField("alergic", event.target.value)}
                 placeholder="Ваша відповідь..."
               />
             </span>
@@ -197,15 +174,14 @@ export default function RsvpForm() {
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p className="form-status" role="status">
+          <p className="form-status" id="formMessage" role="status">
             {messages[status] || ""}
           </p>
         </form>
         <Seal />
-        <p className="contacts" data-reveal="rise">
-          З питань у день весілля — Марина:{" "}
+        <p className="contacts">
+          З питань у день весілля — {contactName}:{" "}
           <a href={phoneHref}>{phoneDisplay}</a>
-          <span> {coordinatorHandle}</span>
         </p>
       </div>
     </Screen>

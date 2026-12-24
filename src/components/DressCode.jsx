@@ -38,15 +38,15 @@ export default function DressCode() {
           Будемо раді, якщо у своїх образах ви підтримаєте кольорову палітру нашого свята.
         </p>
         <div className="figures">
-          <img className="figure figure-dress" src="/images/dress.png" alt="Бордова сукня" data-reveal="rise" />
-          <img className="figure figure-suit" src="/images/suit.png" alt="Оливковий костюм" data-reveal="rise" />
+          <img loading="lazy" className="figure figure-dress" src="/images/dress.png" alt="Бордова сукня" data-reveal="rise" />
+          <img loading="lazy" className="figure figure-suit" src="/images/suit.png" alt="Оливковий костюм" data-reveal="rise" />
         </div>
         <div className="swatch-row">
           <span className="rule" />
           <ul className="swatches" ref={row}>
             {palette.map((color, index) => (
               <li key={color.name} style={{ "--i": index }}>
-                <img src={`/images/${color.file}`} alt="" />
+                <img loading="lazy" src={`/images/${color.file}`} alt="" />
                 <span className="visually-hidden">{color.name}</span>
               </li>
             ))}

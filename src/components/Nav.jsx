@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { lightSections, nav } from "../content.js";
+import Music from "./Music.jsx";
 
 export default function Nav() {
   const [current, setCurrent] = useState("#about");
@@ -36,6 +37,7 @@ export default function Nav() {
         if (rect.top <= line && rect.bottom > line) active = section;
       }
       if (active?.id) setCurrent(`#${active.id}`);
+      document.documentElement.classList.toggle("past-top", window.scrollY > window.innerHeight);
     };
 
     pick();
@@ -86,6 +88,7 @@ export default function Nav() {
           </a>
         ))}
       </nav>
+      <Music />
     </header>
   );
 }

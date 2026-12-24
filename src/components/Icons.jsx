@@ -83,7 +83,7 @@ export function IconGiftLine() {
 
 export function Seal() {
   return (
-    <img className="seal" src="/images/wax-seal.png" alt="" data-reveal="stamp" />
+    <img loading="lazy" className="seal" src="/images/wax-seal.png" alt="" data-reveal="stamp" />
   );
 }
 

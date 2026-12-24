@@ -1,12 +1,11 @@
 export const weddingDate = "2027-08-28T14:00:00+03:00";
 
-export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  "Київська область, с. Веселе, вул. Лісна, 12",
-)}`;
+export const mapUrl = "https://maps.app.goo.gl/9GjUbAeWFTjfsZid6";
+export const wishUrl = "https://rewish.io/KMEKAA/wishes";
 
-export const phoneDisplay = "+380 (97) 123-45-67";
-export const phoneHref = "tel:+380971234567";
-export const coordinatorHandle = "@maryna_coordination";
+export const contactName = "Ігор";
+export const phoneDisplay = "+380 (98) 408-71-14";
+export const phoneHref = "tel:+380984087114";
 export const placeName = "Садиба Любимівка";
 export const placeNote = "Дніпропетровська обл., мальовничий берег річки";
 
@@ -15,7 +14,7 @@ export const nav = [
   { href: "#location", label: "Локація", wide: "Локація" },
   { href: "#timing", label: "Таймінг", wide: "Таймінг" },
   { href: "#dress", label: "Дрес-код", wide: "Дрес-код" },
-  { href: "#wishlist", label: "Вішлист", wide: "Вішлист" },
+  { href: "#wishlist", label: "Вішліст", wide: "Вішліст" },
   { href: "#countdown", label: "Зворотний відлік", wide: "Зворотний відлік" },
   { href: "#rsvp", label: "Анкета", wide: "Анкета" },
 ];
@@ -49,29 +48,6 @@ export const palette = [
   { name: "Оливковий", file: "swatch-2.png" },
   { name: "Теплий бежевий", file: "swatch-3.png" },
   { name: "Золото", file: "swatch-4.png" },
-];
-
-export const wishes = [
-  {
-    title: "Подарунки для затишку",
-    items: ["Книга", "Декор для дому", "Теплий текстиль", "Кімнатні рослини"],
-  },
-  {
-    title: "Враження на пам’ять",
-    items: ["Подорожі", "Сертифікати на майстер-класи", "Спільний відпочинок"],
-  },
-  {
-    title: "Особливі дрібнички",
-    items: ["Платівки для програвача", "Настільні ігри", "Улюблена література"],
-  },
-];
-
-export const drinkOptions = [
-  "Ігристе",
-  "Біле вино",
-  "Безалкогольні",
-  "Червоне вино",
-  "Міцні напої",
 ];
 
 export const attendanceOptions = ["З радістю прийду", "На жаль, не можу"];

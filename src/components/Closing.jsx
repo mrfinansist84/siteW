@@ -1,4 +1,4 @@
-import { coordinatorHandle, phoneDisplay, phoneHref } from "../content.js";
+import { contactName, phoneDisplay, phoneHref } from "../content.js";
 import CardFrame from "./CardFrame.jsx";
 import { IconBranch } from "./Icons.jsx";
 
@@ -19,13 +19,10 @@ export default function Closing() {
         <IconBranch data-reveal="draw" />
         <h3 className="contacts-title" data-reveal="rise">Контакти & Допомога</h3>
         <p data-reveal="rise">
-          З будь-яких питань у день весілля, будь ласка, звертайтеся до нашої
-          координаторки Марини:
+          З будь-яких питань у день весілля, будь ласка, звертайтеся до {contactName}:
         </p>
         <p className="contacts" data-reveal="rise">
           <a href={phoneHref}>{phoneDisplay}</a>
-          <span aria-hidden="true"> | </span>
-          <span>{coordinatorHandle}</span>
         </p>
       </CardFrame>
     </section>

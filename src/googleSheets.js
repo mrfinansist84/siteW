@@ -1,25 +1,38 @@
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_GOOGLE_SCRIPT_URL || "";
 
-export async function sendToGoogleSheets(formData) {
+const fields = [
+  "name_surname",
+  "presence",
+  "beverage",
+  "alergic",
+  "transfer",
+  "website",
+];
+
+export async function sendToGoogleSheets(form) {
   const url = GOOGLE_SCRIPT_URL.trim();
 
-  if (!url || url.includes("YOUR_GOOGLE_APPS_SCRIPT_URL")) {
+  if (!url || url.includes("YOUR_GOOGLE_SCRIPT_URL") || url.includes("YOUR_GOOGLE_APPS_SCRIPT_URL")) {
     return "missing";
   }
 
   try {
+    const formData = new FormData(form);
+    const params = new URLSearchParams();
+
+    fields.forEach((field) => {
+      params.append(field, formData.get(field) || "");
+    });
+
     await fetch(url, {
       method: "POST",
       mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8",
-      },
-      body: JSON.stringify(formData),
+      body: params,
     });
 
     return "sent";
   } catch (error) {
-    console.error("Submission error:", error);
+    console.error(error);
     return "error";
   }
 }
